@@ -16,7 +16,7 @@ nav a{color:#fff;margin:0 8px;text-decoration:none;font-size:13px}
 .hint{font-size:12px;color:#aaa}
 .scroll-row{display:flex !important;flex-wrap:nowrap !important;gap:12px;overflow-x:scroll !important;overflow-y:hidden;width:100%;padding:10px 15px 15px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .scroll-row::-webkit-scrollbar{display:none}
-.card{background:#222;padding:12px;border-radius:12px;width:270px !important;min-width:270px !important;max-width:270px !important;flex:0 0 270px !important;scroll-snap-align:start}
+.card{background:#222;padding:12px;border-radius:12px;width:270px !important;min-width:270px !important;max-width:270px !important;flex:0 0 270px !important;scroll-snap-align:start;cursor:pointer}
 .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;display:block}
 .card h3{font-size:15px;margin:10px 0 5px;line-height:1.3}
 .card p{font-size:13px;color:#ccc;line-height:1.4}
@@ -30,89 +30,82 @@ input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:non
 button.submit{background:#000;color:#fff;padding:14px;width:100%;border:none;border-radius:10px;font-weight:bold}
 footer{background:#000;text-align:center;padding:15px;font-size:12px;color:#888}
 .pad{padding-right:15px}
+/* POPUP */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:100;overflow-y:auto}
+.modal-content{background:#1a1a1a;margin:20px auto;padding:0;border-radius:15px;max-width:600px;overflow:hidden}
+.modal-content img{width:100%;height:220px;object-fit:cover;display:block}
+.modal-body{padding:20px}
+.modal-body h2{color:#ff6600;margin-top:0;line-height:1.3}
+.modal-body p{line-height:1.7;font-size:15px;color:#ddd}
+.modal-body .tag{background:#ff6600;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;display:inline-block;margin-bottom:10px}
+.close{position:fixed;top:10px;right:15px;background:#ff6600;color:#fff;border:none;font-size:22px;width:40px;height:40px;border-radius:50%;z-index:101;cursor:pointer}
+.small-imgs{display:flex;gap:10px;margin:15px 0}
+.small-imgs img{height:90px !important;flex:1;border-radius:8px}
 </style>
 </head>
 <body>
 
-<header>
-<h1>TEMBISA MAG</h1>
-<p>Kasi Stories. Kasi Hustle. Kasi Pride.</p>
-</header>
-<nav>
-<a href="#latest">Latest</a>
-<a href="#hustle">Hustle</a>
-<a href="#music">Music</a>
-<a href="#sport">Sport</a>
-<a href="#advertise">Advertise</a>
-</nav>
+<header><h1>TEMBISA MAG</h1><p>Kasi Stories. Kasi Hustle. Kasi Pride.</p></header>
+<nav><a href="#latest">Latest</a><a href="#hustle">Hustle</a><a href="#music">Music</a><a href="#sport">Sport</a><a href="#advertise">Advertise</a></nav>
 
-<!-- LATEST STORIES -->
 <div class="section" id="latest">
 <h2>LATEST STORIES</h2>
-<p class="hint">👉 Swipe left OR tap ➡️ to see all 6</p>
-<div class="arrows">
-<button onclick="document.getElementById('row1').scrollBy({left:-280,behavior:'smooth'})">⬅️</button>
-<button onclick="document.getElementById('row1').scrollBy({left:280,behavior:'smooth'})">➡️</button>
-</div>
+<p class="hint">👉 Tap a story to read full article | Swipe left to see all 6</p>
+<div class="arrows"><button onclick="document.getElementById('row1').scrollBy({left:-280,behavior:'smooth'})">⬅️</button><button onclick="document.getElementById('row1').scrollBy({left:280,behavior:'smooth'})">➡️</button></div>
 <div class="scroll-row" id="row1">
-<div class="card"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800"><h3>1. Kasinomics: The R900 Billion Kasi Economy</h3><p>How Tembisa keeps money circulating inside the township.</p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800"><h3>2. Spaza Wars: Licensing & Food Safety</h3><p>Who really owns Tembisa's tuck shops?</p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800"><h3>3. Water, Lights & Potholes</h3><p>Why Tembisa keeps fighting for basics.</p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800"><h3>4. No Job? No Problem: Ukuphanda</h3><p>How Tembisa youth are making a plan.</p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800"><h3>5. Your Yard Is Your Gold</h3><p>How backyard flats are building wealth.</p></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><h3>6. Amapiano to Shisanyama</h3><p>How Tembisa culture conquered the world.</p></div>
+<div class="card" onclick="openStory('kasinomics')"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800"><h3>1. Kasinomics: The R900 Billion Kasi Economy</h3><p>How Tembisa keeps money circulating... Tap to read full story →</p></div>
+<div class="card" onclick="openStory('spaza')"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800"><h3>2. Spaza Wars: Licensing & Food Safety</h3><p>Who really owns Tembisa's tuck shops? Tap to read →</p></div>
+<div class="card" onclick="openStory('water')"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800"><h3>3. Water, Lights & Potholes</h3><p>Why Tembisa keeps fighting for basics. Tap to read →</p></div>
+<div class="card" onclick="openStory('ukuphanda')"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800"><h3>4. No Job? No Problem: Ukuphanda</h3><p>How Tembisa youth are making a plan. Tap to read →</p></div>
+<div class="card" onclick="openStory('yard')"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800"><h3>5. Your Yard Is Your Gold</h3><p>How backyard flats are building wealth. Tap to read →</p></div>
+<div class="card" onclick="openStory('amapiano')"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><h3>6. Amapiano to Shisanyama</h3><p>How Tembisa culture conquered the world. Tap to read →</p></div>
 </div>
 </div>
 
-<!-- HUSTLE & MONEY -->
-<div class="section" id="hustle">
-<h2>HUSTLE & MONEY</h2>
-<p class="hint">Real hustle stories + your business here</p>
-<div class="scroll-row" id="row2">
-<div class="card"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"><h3>Stokvels Are The New Banks</h3><p>How izistokvel are turning into property syndicates & bulk-buying groups in Tembisa.</p></div>
-<div class="card ad-card"><h3>YOUR HUSTLE STORY HERE</h3><p>Own a business? Tell your hustle story to Tembisa.</p><p><b>Only R400 - Full Article</b></p><p>👉 Tap Advertise below</p></div>
-<div class="card ad-card"><h3>YOUR AD HERE</h3><p>Banner for your spaza, salon, kota shop.</p><p><b>Only R250 / Month</b></p><p>👉 Tap Advertise below</p></div>
-</div>
-</div>
+<div class="section" id="hustle"><h2>HUSTLE & MONEY</h2><p class="hint">Real hustle stories + your business here</p>
+<div class="scroll-row"><div class="card" onclick="openStory('stokvel')"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"><h3>Stokvels Are The New Banks</h3><p>How izistokvel are turning into property syndicates. Tap to read →</p></div><div class="card ad-card"><h3>YOUR HUSTLE STORY HERE</h3><p>Own a business? Tell your hustle story.</p><p><b>Only R400 - Full Article</b></p></div><div class="card ad-card"><h3>YOUR AD HERE</h3><p>Banner for your spaza, salon, kota shop.</p><p><b>Only R250 / Month</b></p></div></div></div>
 
-<!-- MUSIC & ENTERTAINMENT -->
-<div class="section" id="music">
-<h2>MUSIC & ENTERTAINMENT</h2>
-<p class="hint">Amapiano, events & kasi lifestyle</p>
-<div class="scroll-row" id="row3">
-<div class="card"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><h3>Amapiano: From Tembisa To The World</h3><p>How local DJs & artists are putting kasi sound on global stages.</p></div>
-<div class="card ad-card"><h3>YOUR MUSIC STORY HERE</h3><p>Are you an artist? Get interviewed.</p><p><b>Only R400 - Full Article</b></p></div>
-<div class="card ad-card"><h3>YOUR EVENT HERE</h3><p>Promote your event / party / show.</p><p><b>WhatsApp Shoutout R100</b></p></div>
-</div>
-</div>
+<div class="section" id="music"><h2>MUSIC & ENTERTAINMENT</h2><p class="hint">Amapiano, events & kasi lifestyle</p>
+<div class="scroll-row"><div class="card" onclick="openStory('amapiano')"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><h3>Amapiano: From Tembisa To The World</h3><p>How local DJs are putting kasi sound global. Tap →</p></div><div class="card ad-card"><h3>YOUR MUSIC STORY HERE</h3><p>Are you an artist? Get interviewed.</p><p><b>Only R400</b></p></div><div class="card ad-card"><h3>YOUR EVENT HERE</h3><p>Promote your event / party.</p><p><b>WhatsApp Shoutout R100</b></p></div></div></div>
 
-<!-- SPORT -->
-<div class="section" id="sport">
-<h2>SPORT</h2>
-<p class="hint">Local soccer, Diski & boxing</p>
-<div class="scroll-row" id="row4">
-<div class="card"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800"><h3>Diski Dreams: Tembisa's Next Stars</h3><p>Inside the local soccer leagues where future PSL stars are born.</p></div>
-<div class="card ad-card"><h3>YOUR TEAM HERE</h3><p>Promote your soccer team, tournament or gym.</p><p><b>Only R250 - Banner</b></p></div>
-<div class="card ad-card"><h3>YOUR STORY HERE</h3><p>Coach? Player? Tell your story.</p><p><b>Only R400 - Full Article</b></p></div>
-</div>
-</div>
+<div class="section" id="sport"><h2>SPORT</h2><p class="hint">Local soccer, Diski & boxing</p>
+<div class="scroll-row"><div class="card" onclick="openStory('diski')"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800"><h3>Diski Dreams: Tembisa's Next Stars</h3><p>Inside local leagues where PSL stars are born. Tap →</p></div><div class="card ad-card"><h3>YOUR TEAM HERE</h3><p>Promote your soccer team, tournament.</p><p><b>Only R250</b></p></div><div class="card ad-card"><h3>YOUR STORY HERE</h3><p>Coach? Player? Tell your story.</p><p><b>Only R400</b></p></div></div></div>
 
-<!-- ADVERTISE -->
 <div class="section pad" id="advertise">
-<div class="ad">
-<h2 style="color:#fff;border:none">ADVERTISE WITH US</h2>
-<p><b>WhatsApp Shoutout R100 | Banner R250 | Full Article R400</b><br>Reach Tembisa, Ivory Park & Ebony Park</p>
-<form name="advertise" method="POST" data-netlify="true">
-<input type="text" name="name" placeholder="Your Name" required>
-<input type="text" name="business" placeholder="Business Name" required>
-<input type="text" name="budget" placeholder="Budget: R100 Shoutout / R250 Banner / R400 Article">
-<textarea name="message" placeholder="What do you want to advertise?"></textarea>
-<button class="submit" type="submit">SEND TO TEMBISA MAG</button>
-</form>
-</div>
+<div class="ad"><h2 style="color:#fff;border:none">ADVERTISE WITH US</h2><p><b>WhatsApp Shoutout R100 | Banner R250 | Full Article R400</b><br>Reach Tembisa, Ivory Park & Ebony Park</p>
+<form name="advertise" method="POST" data-netlify="true"><input type="text" name="name" placeholder="Your Name" required><input type="text" name="business" placeholder="Business Name" required><input type="text" name="budget" placeholder="Budget: R100 Shoutout / R250 Banner / R400 Article"><textarea name="message" placeholder="What do you want to advertise?"></textarea><button class="submit" type="submit">SEND TO TEMBISA MAG</button></form></div>
 <a class="btn" href="https://wa.me/27663427180?text=Hi%20Tembisa%20Mag!%20I%20want%20to%20advertise">CHAT ON WHATSAPP - 066 342 7180</a>
 </div>
-
 <footer>© 2026 TEMBISA MAG - Made in Tembisa</footer>
+
+<!-- POPUP -->
+<div id="modal" class="modal">
+<button class="close" onclick="closeStory()">✕</button>
+<div class="modal-content">
+<img id="m-img" src="">
+<div class="modal-body">
+<span class="tag" id="m-tag">TEMBISA MAG</span>
+<h2 id="m-title"></h2>
+<div class="small-imgs"><img id="m-img2" src=""><img id="m-img3" src=""></div>
+<p id="m-text"></p>
+<a class="btn" href="https://wa.me/27663427180?text=Hi%20Tembisa%20Mag!%20I%20want%20to%20advertise%20here">ADVERTISE ON THIS STORY - R250</a>
+</div>
+</div>
+</div>
+
+<script>
+const stories={
+kasinomics:{tag:"HUSTLE & MONEY",title:"Kasinomics: The R900 Billion Kasi Economy",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img2:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",img3:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800",text:"The township economy in South Africa is worth between R900 billion and R1 trillion. That is not small money. That is real power. And Tembisa is one of the biggest contributors. Every day, money moves in Tembisa - from kota shops, to salons, to taxis, to spazas, to shisanyamas. The problem? Too much of that money leaves Tembisa and goes to malls in Kempton Park and Midrand. Kasinomics is about changing that. It is about buying from your neighbour, supporting local hustlers, and keeping the Rand circulating in kasi. When you buy a kota for R50 in Tembisa, that R50 pays a local mama, who pays a local baker, who pays a local taxi. That is how wealth is built. Tembisa Mag believes: If we keep our money in Tembisa, Tembisa will grow. This is not just economics. This is pride."},
+spaza:{tag:"LATEST",title:"Spaza Wars: Licensing & Food Safety",img:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800",img2:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img3:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",text:"Spaza shops are the heartbeat of Tembisa. You can buy bread, airtime, paraffin, sweets - all within 2 minutes from your gate. But in the last year, spaza shops have become a big debate. Government wants all spazas to be licensed and checked for food safety. Residents want to know: Is the food safe? Who owns these shops? Are local owners being pushed out? Tembisa Mag spoke to local owners who say licensing is good - if it is fair and not too expensive. They want clean shops, safe food, and a chance to compete. The message is clear: Tembisa wants safe spazas, owned by Tembisa people, selling safe food to Tembisa people."},
+water:{tag:"SERVICE DELIVERY",title:"Water, Lights & Potholes: Why Tembisa Keeps Fighting",img:"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800",img2:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img3:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800",text:"Every Tembisa resident knows the feeling: You wake up, no water. You want to cook, no electricity. You drive to work, pothole. Water outages, transformer blowouts, illegal connections, and billing problems are not just headlines - they are daily life. Community meetings and CPFs are trying to fix it, but residents say they need real action, not promises. Tembisa Mag will keep reporting on this - because service delivery is not a favour, it is a right."},
+ukuphanda:{tag:"YOUTH HUSTLE",title:"No Job? No Problem: Ukuphanda",img:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800",img2:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img3:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",text:"Youth unemployment in South Africa is high. But Tembisa youth are not waiting. They are making a plan - ukuphanda. Some are doing deliveries with Delivery Ka Speed, some are braiding hair from home, some are selling sneakers on TikTok, some are doing freelancing and learnerships. The hustle is real. Tembisa Mag is here to celebrate these hustlers and show others how to start. You don't need R10,000 to start. You need a phone, a skill, and consistency. Your hustle is your CV."},
+yard:{tag:"PROPERTY",title:"Your Yard Is Your Gold: Backyard Rentals",img:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800",img2:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img3:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800",text:"In Tembisa, your yard is not just a yard - it is a business. Many families are building 1, 2, even 4 bachelor flats in their yard and renting them out for R1,500 - R3,000 per month. That is R6,000 - R12,000 extra income, every month. This is how many Tembisa families are building wealth without a bank loan. But there are also challenges: zoning, tenant disputes, municipal rates, and water bills. Tembisa Mag will bring you guides on how to build legally, how to handle tenants, and how to turn your yard into gold."},
+amapiano:{tag:"MUSIC & CULTURE",title:"Amapiano to Shisanyama: How Tembisa Culture Conquered The World",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800",img2:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img3:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800",text:"Amapiano started in kasi. Now it is on every radio in London, New York, and Lagos. Gqom, 3-Step, shisanyama culture, kasi fashion, sneaker culture - all of it started in townships like Tembisa. On weekends, Tembisa turns into a festival: music, braai, fashion, and good vibes. This is not just entertainment. This is a billion-rand economy. DJs, producers, dancers, fashion brands - all making money from kasi culture. Tembisa Mag celebrates this. We are not just consumers of culture. We are the creators."},
+stokvel:{tag:"HUSTLE & MONEY",title:"Stokvels Are The New Banks",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",img2:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img3:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800",text:"Stokvels - izistokvel - have been around for generations. Grandmothers used them to buy groceries in December. Today, stokvels are evolving. Young people are using stokvels to buy property together, to bulk-buy stock for their businesses, and to invest. It is a human bank, built on trust. No paperwork, no bank fees, just community. Tembisa Mag believes stokvels are one of the most powerful tools for kasi wealth."},
+diski:{tag:"SPORT",title:"Diski Dreams: Tembisa's Next Stars",img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800",img2:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",img3:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800",text:"Every weekend, dusty fields in Tembisa turn into stadiums. Local soccer leagues, school tournaments, and street diski - this is where the next PSL star is born. Many professional players started exactly here, playing for a local team with no boots, just talent. Tembisa Mag will follow these leagues, interview the coaches, and celebrate the young stars before they become famous. Because when they make it, we can say: We saw them first, in Tembisa."}
+};
+function openStory(key){const s=stories[key];document.getElementById('m-tag').innerText=s.tag;document.getElementById('m-title').innerText=s.title;document.getElementById('m-img').src=s.img;document.getElementById('m-img2').src=s.img2;document.getElementById('m-img3').src=s.img3;document.getElementById('m-text').innerText=s.text;document.getElementById('modal').style.display='block';document.body.style.overflow='hidden';window.scrollTo(0,0)}
+function closeStory(){document.getElementById('modal').style.display='none';document.body.style.overflow='auto'}
+</script>
 </body>
 </html>
