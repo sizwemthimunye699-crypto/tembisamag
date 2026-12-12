@@ -80,7 +80,15 @@ footer{background:#000;text-align:center;padding:15px;font-size:12px;color:#888}
 
 <div class="section pad" id="advertise">
 <div class="ad"><h2 style="color:#fff;border:none">ADVERTISE WITH US</h2><p><b>WhatsApp Shoutout R100 | Banner R250 | Full Article R400</b><br>Reach Tembisa, Ivory Park & Ebony Park</p>
-<form name="advertise" method="POST" data-netlify="true"><input type="text" name="name" placeholder="Your Name" required><input type="text" name="business" placeholder="Business Name" required><input type="text" name="budget" placeholder="Budget: R100 / R250 / R400"><textarea name="message" placeholder="What do you want to advertise?"></textarea><button class="submit" type="submit">SEND TO TEMBISA MAG</button></form></div>
+<form onsubmit="sendForm(event)">
+<input type="text" id="f-name" placeholder="Your Name" required>
+<input type="text" id="f-business" placeholder="Business Name" required>
+<input type="text" id="f-budget" placeholder="Budget: R100 / R250 / R400" required>
+<textarea id="f-msg" placeholder="What do you want to advertise?"></textarea>
+<button class="submit" type="submit">SEND TO TEMBISA MAG</button>
+<p id="form-ok" style="display:none;color:#fff;font-weight:bold;margin-top:10px">✅ Sent! Sizwe will WhatsApp you soon on 066 342 7180</p>
+</form>
+</div>
 <a class="btn" href="https://wa.me/27663427180?text=Hi%20Tembisa%20Mag!%20I%20want%20to%20advertise">CHAT ON WHATSAPP - 066 342 7180</a>
 </div>
 
@@ -127,6 +135,16 @@ if(low.includes('stor')||low.includes('news')){return "We have 6 stories: 1) Kas
 if(low.includes('hi')||low.includes('hello')||low.includes('sawubona')||low.includes('hey')){return "Sawubona! 👋 Welcome to Tembisa Mag. Do you want to advertise or read stories? Type 'I want to advertise'."}
 if(low.includes('pay')){return "We accept Capitec Pay, Cash Send, and Yoco. Sizwe will send payment details on WhatsApp 066 342 7180."}
 return "I can help with advertising and stories. Try: 'I want to advertise' or 'How much is an ad?'";
+}
+function sendForm(e){
+e.preventDefault();
+let name=document.getElementById('f-name').value;
+let biz=document.getElementById('f-business').value;
+let budget=document.getElementById('f-budget').value;
+let msg=document.getElementById('f-msg').value;
+let text="Hi Tembisa Mag! New Advert Request\nName: "+name+"\nBusiness: "+biz+"\nBudget: "+budget+"\nMessage: "+msg;
+document.getElementById('form-ok').style.display='block';
+window.open("https://wa.me/27663427180?text="+encodeURIComponent(text),"_blank");
 }
 </script>
 </body>
