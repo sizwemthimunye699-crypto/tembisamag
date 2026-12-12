@@ -14,9 +14,9 @@ nav a{color:#fff;margin:0 8px;text-decoration:none;font-size:13px}
 .section{padding:20px 0 10px 15px}
 .section h2{color:#ff6600;border-bottom:2px solid #ff6600;padding-bottom:5px;margin-right:15px}
 .hint{font-size:12px;color:#aaa}
-.scroll-row{display:flex !important;flex-wrap:nowrap !important;gap:12px;overflow-x:scroll !important;overflow-y:hidden;width:100%;padding:10px 15px 15px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.scroll-row{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:scroll;overflow-y:hidden;width:100%;padding:10px 15px 15px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .scroll-row::-webkit-scrollbar{display:none}
-.card{background:#222;padding:12px;border-radius:12px;width:270px !important;min-width:270px !important;max-width:270px !important;flex:0 0 270px !important;scroll-snap-align:start;cursor:pointer}
+.card{background:#222;padding:12px;border-radius:12px;width:270px;min-width:270px;max-width:270px;flex:0 0 270px;scroll-snap-align:start;cursor:pointer}
 .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;display:block}
 .card h3{font-size:15px;margin:10px 0 5px;line-height:1.3}
 .card p{font-size:13px;color:#ccc;line-height:1.4}
@@ -40,12 +40,11 @@ footer{background:#000;text-align:center;padding:15px;font-size:12px;color:#888}
 .close{position:fixed;top:10px;right:15px;background:#ff6600;color:#fff;border:none;font-size:22px;width:40px;height:40px;border-radius:50%;z-index:101;cursor:pointer}
 .small-imgs{display:flex;gap:10px;margin:15px 0}
 .small-imgs img{height:90px !important;flex:1;border-radius:8px}
-/* AI CHAT */
 #chat-btn{position:fixed;bottom:20px;right:20px;background:#ff6600;color:#fff;border:none;width:60px;height:60px;border-radius:50%;font-size:28px;z-index:99;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
 #chat-box{display:none;position:fixed;bottom:90px;right:15px;width:320px;max-width:calc(100% - 30px);background:#fff;color:#000;border-radius:15px;overflow:hidden;z-index:99;box-shadow:0 5px 20px rgba(0,0,0,0.5)}
 #chat-head{background:#ff6600;color:#fff;padding:12px;font-weight:bold}
 #chat-msgs{height:250px;overflow-y:auto;padding:10px;background:#f5f5f5}
-.msg{padding:8px 10px;border-radius:10px;margin:5px 0;max-width:85%;font-size:14px;line-height:1.4}
+.msg{padding:8px 10px;border-radius:10px;margin:5px 0;max-width:85%;font-size:14px;line-height:1.4;white-space:pre-line}
 .msg.ai{background:#fff;border:1px solid #ddd}
 .msg.me{background:#dcf8c6;margin-left:auto;text-align:right}
 #chat-input{display:flex;padding:8px;background:#fff}
@@ -59,7 +58,9 @@ footer{background:#000;text-align:center;padding:15px;font-size:12px;color:#888}
 <header><h1>TEMBISA MAG</h1><p>Kasi Stories. Kasi Hustle. Kasi Pride.</p></header>
 <nav><a href="#latest">Latest</a><a href="#hustle">Hustle</a><a href="#music">Music</a><a href="#sport">Sport</a><a href="#advertise">Advertise</a></nav>
 
-<div class="section" id="latest"><h2>LATEST STORIES</h2><p class="hint">👉 Tap a story to read full article | Swipe left to see all 6</p>
+<div class="section" id="latest">
+<h2>LATEST STORIES</h2>
+<p class="hint">👉 Tap a story to read full article | Swipe left or tap ➡️ to see all 6</p>
 <div class="arrows"><button onclick="document.getElementById('row1').scrollBy({left:-280,behavior:'smooth'})">⬅️</button><button onclick="document.getElementById('row1').scrollBy({left:280,behavior:'smooth'})">➡️</button></div>
 <div class="scroll-row" id="row1">
 <div class="card" onclick="openStory('kasinomics')"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800"><h3>1. Kasinomics: The R900 Billion Kasi Economy</h3><p>Tap to read full story →</p></div>
@@ -68,27 +69,32 @@ footer{background:#000;text-align:center;padding:15px;font-size:12px;color:#888}
 <div class="card" onclick="openStory('ukuphanda')"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800"><h3>4. No Job? No Problem: Ukuphanda</h3><p>Tap to read →</p></div>
 <div class="card" onclick="openStory('yard')"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800"><h3>5. Your Yard Is Your Gold</h3><p>Tap to read →</p></div>
 <div class="card" onclick="openStory('amapiano')"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><h3>6. Amapiano to Shisanyama</h3><p>Tap to read →</p></div>
-</div></div>
+</div>
+</div>
 
 <div class="section" id="hustle"><h2>HUSTLE & MONEY</h2><div class="scroll-row"><div class="card" onclick="openStory('stokvel')"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"><h3>Stokvels Are The New Banks</h3><p>Tap to read →</p></div><div class="card ad-card"><h3>YOUR HUSTLE STORY HERE</h3><p>Only R400 - Full Article</p></div><div class="card ad-card"><h3>YOUR AD HERE</h3><p>Only R250 / Month</p></div></div></div>
+
 <div class="section" id="music"><h2>MUSIC & ENTERTAINMENT</h2><div class="scroll-row"><div class="card" onclick="openStory('amapiano')"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><h3>Amapiano: From Tembisa To The World</h3><p>Tap →</p></div><div class="card ad-card"><h3>YOUR MUSIC STORY HERE</h3><p>Only R400</p></div><div class="card ad-card"><h3>YOUR EVENT HERE</h3><p>WhatsApp Shoutout R100</p></div></div></div>
+
 <div class="section" id="sport"><h2>SPORT</h2><div class="scroll-row"><div class="card" onclick="openStory('diski')"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800"><h3>Diski Dreams: Tembisa's Next Stars</h3><p>Tap →</p></div><div class="card ad-card"><h3>YOUR TEAM HERE</h3><p>Only R250</p></div><div class="card ad-card"><h3>YOUR STORY HERE</h3><p>Only R400</p></div></div></div>
 
-<div class="section pad" id="advertise"><div class="ad"><h2 style="color:#fff;border:none">ADVERTISE WITH US</h2><p><b>WhatsApp Shoutout R100 | Banner R250 | Full Article R400</b></p>
+<div class="section pad" id="advertise">
+<div class="ad"><h2 style="color:#fff;border:none">ADVERTISE WITH US</h2><p><b>WhatsApp Shoutout R100 | Banner R250 | Full Article R400</b><br>Reach Tembisa, Ivory Park & Ebony Park</p>
 <form name="advertise" method="POST" data-netlify="true"><input type="text" name="name" placeholder="Your Name" required><input type="text" name="business" placeholder="Business Name" required><input type="text" name="budget" placeholder="Budget: R100 / R250 / R400"><textarea name="message" placeholder="What do you want to advertise?"></textarea><button class="submit" type="submit">SEND TO TEMBISA MAG</button></form></div>
-<a class="btn" href="https://wa.me/27663427180?text=Hi%20Tembisa%20Mag!%20I%20want%20to%20advertise">CHAT ON WHATSAPP - 066 342 7180</a></div>
+<a class="btn" href="https://wa.me/27663427180?text=Hi%20Tembisa%20Mag!%20I%20want%20to%20advertise">CHAT ON WHATSAPP - 066 342 7180</a>
+</div>
+
 <footer>© 2026 TEMBISA MAG - Made in Tembisa</footer>
 
 <div id="modal" class="modal"><button class="close" onclick="closeStory()">✕</button><div class="modal-content"><img id="m-img" src=""><div class="modal-body"><span class="tag" id="m-tag">TEMBISA MAG</span><h2 id="m-title"></h2><div class="small-imgs"><img id="m-img2" src=""><img id="m-img3" src=""></div><p id="m-text"></p><a class="btn" href="https://wa.me/27663427180?text=Hi%20Tembisa%20Mag!%20I%20want%20to%20advertise%20here">ADVERTISE ON THIS STORY - R250</a></div></div></div>
 
-<!-- AI CHAT -->
 <button id="chat-btn" onclick="toggleChat()">💬</button>
 <div id="chat-box">
 <div id="chat-head">🤖 Tembisa Mag Assistant - Online</div>
-<div id="chat-msgs"><div class="msg ai">Sawubona! 👋 I'm Tembisa Mag Assistant. Ask me about advertising or stories. Tap a button below:</div>
+<div id="chat-msgs"><div class="msg ai">Sawubona! 👋 I'm Tembisa Mag Assistant. Ask me about advertising or stories.</div>
 <div><span class="chip" onclick="quickAsk('How much is an ad?')">💰 How much is an ad?</span> <span class="chip" onclick="quickAsk('I want to advertise')">📢 I want to advertise</span> <span class="chip" onclick="quickAsk('What stories do you have?')">📰 Stories</span></div>
 </div>
-<div id="chat-input"><input id="chat-text" placeholder="Type... e.g. How much is an ad?" onkeypress="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Send</button></div>
+<div id="chat-input"><input id="chat-text" placeholder="Type... e.g. I want to advertise" onkeypress="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Send</button></div>
 </div>
 
 <script>
@@ -108,7 +114,20 @@ function toggleChat(){const b=document.getElementById('chat-box');b.style.displa
 function quickAsk(t){document.getElementById('chat-text').value=t;sendMsg()}
 function sendMsg(){const input=document.getElementById('chat-text');const txt=input.value.trim();if(!txt)return;addMsg(txt,'me');input.value='';setTimeout(()=>{addMsg(getAIReply(txt),'ai')},400)}
 function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.innerText=t;document.getElementById('chat-msgs').appendChild(d);document.getElementById('chat-msgs').scrollTop=document.getElementById('chat-msgs').scrollHeight}
-function getAIReply(t){t=t.toLowerCase();if(t.includes('price')||t.includes('much')||t.includes('cost')||t.includes('ad')||t.includes('advert'))return "Here are our prices for Tembisa Mag:\n\n💬 WhatsApp Shoutout: R100\n🖼️ Banner on website 1 month: R250\n📰 Full Article + Interview: R400\n\nWhich one do you want? R100, R250 or R400? I can send your details to Sizwe on WhatsApp to finalise.";if(t.includes('want')||t.includes('book')||t.includes('advertise')||t.includes('r100')||t.includes('r250')||t.includes('r400')||t.includes('100')||t.includes('250')||t.includes('400'))return "Perfect! 🔥 To book, I need: 1) Your Business Name 2) What you sell 3) Your Budget (R100 / R250 / R400). Type your business name and budget here, then tap below to send to Sizwe on WhatsApp: https://wa.me/27663427180 - He will finalise payment via Capitec Pay / Yoco.";if(t.includes('stor')||t.includes('news')||t.includes('read'))return "We have 6 top stories: 1) Kasinomics - R900 Billion Kasi Economy 2) Spaza Wars 3) Water, Lights & Potholes 4) Ukuphanda 5) Your Yard Is Your Gold 6) Amapiano to Shisanyama. Tap any card to read full story!";if(t.includes('hi')||t.includes('hello')||t.includes('sawubona')||t.includes('hey'))return "Sawubona! 👋 Welcome to Tembisa Mag. Do you want to advertise or read stories? Type 'How much is an ad?' or 'Stories'.";if(t.includes('pay')||t.includes('payment'))return "We accept Capitec Pay, Cash Send, and Yoco link. Sizwe will send you payment details on WhatsApp 066 342 7180 after you confirm your package.";return "I can help with advertising and stories. Try: 'How much is an ad?' or 'I want to advertise' or 'What stories do you have?' Or WhatsApp Sizwe directly on 066 342 7180."}
+let chatStep=0;let savedBusiness="";let savedBudget="";let savedProduct="";
+function getAIReply(t){
+let low=t.toLowerCase();
+if(chatStep===1){savedBusiness=t;chatStep=2;return "Nice, "+savedBusiness+"! 🔥 What do you sell? (e.g. kota, salon, clothes) Type it here."}
+if(chatStep===2){savedProduct=t;chatStep=3;return "Perfect! And your budget? Type R100 for Shoutout, R250 for Banner, or R400 for Full Article."}
+if(chatStep===3){savedBudget=t;chatStep=0;let msg="Hi Tembisa Mag! I want to advertise. Business: "+savedBusiness+" | Sells: "+savedProduct+" | Budget: "+savedBudget;let link="https://wa.me/27663427180?text="+encodeURIComponent(msg);return "Sharp! ✅ I have:\nBusiness: "+savedBusiness+"\nSells: "+savedProduct+"\nBudget: "+savedBudget+"\n\nTap here to send to Sizwe on WhatsApp to finalise payment (Capitec Pay / Yoco):\n"+link}
+if(low.includes('want to advertise')||low.includes('i want to')||low.includes('book')){chatStep=1;return "Perfect! Let's book you. 🔥 What is your Business Name? Type it here."}
+if(low.includes('price')||low.includes('much')||low.includes('cost')){return "Here are our prices:\n\n💬 WhatsApp Shoutout: R100\n🖼️ Banner 1 month: R250\n📰 Full Article + Interview: R400\n\nWhich one do you want? Type R100, R250 or R400, or type 'I want to advertise' to book."}
+if(low.includes('r100')||low.includes('r250')||low.includes('r400')||low==='100'||low==='250'||low==='400'){savedBudget=t;chatStep=1;return "You picked "+t+" - good choice! 🔥 What is your Business Name? Type it here."}
+if(low.includes('stor')||low.includes('news')){return "We have 6 stories: 1) Kasinomics 2) Spaza Wars 3) Water & Lights 4) Ukuphanda 5) Your Yard Is Gold 6) Amapiano. Tap any card to read full story!"}
+if(low.includes('hi')||low.includes('hello')||low.includes('sawubona')||low.includes('hey')){return "Sawubona! 👋 Welcome to Tembisa Mag. Do you want to advertise or read stories? Type 'I want to advertise'."}
+if(low.includes('pay')){return "We accept Capitec Pay, Cash Send, and Yoco. Sizwe will send payment details on WhatsApp 066 342 7180."}
+return "I can help with advertising and stories. Try: 'I want to advertise' or 'How much is an ad?'";
+}
 </script>
 </body>
 </html>
