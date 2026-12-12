@@ -9,20 +9,21 @@ body{font-family:Arial;margin:0;background:#111;color:#fff;overflow-x:hidden}
 header{background:#ff6600;padding:15px;text-align:center}
 header h1{margin:0;font-size:28px;letter-spacing:2px}
 header p{margin:5px 0 0;font-size:13px}
-nav{background:#000;padding:10px;text-align:center}
+nav{background:#000;padding:10px;text-align:center;position:sticky;top:0;z-index:10}
 nav a{color:#fff;margin:0 8px;text-decoration:none;font-size:13px}
-.section{padding:20px 0 20px 15px}
+.section{padding:20px 0 10px 15px}
 .section h2{color:#ff6600;border-bottom:2px solid #ff6600;padding-bottom:5px;margin-right:15px}
 .hint{font-size:12px;color:#aaa}
-.scroll-wrap{position:relative}
 .scroll-row{display:flex !important;flex-wrap:nowrap !important;gap:12px;overflow-x:scroll !important;overflow-y:hidden;width:100%;padding:10px 15px 15px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .scroll-row::-webkit-scrollbar{display:none}
 .card{background:#222;padding:12px;border-radius:12px;width:270px !important;min-width:270px !important;max-width:270px !important;flex:0 0 270px !important;scroll-snap-align:start}
 .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;display:block}
 .card h3{font-size:15px;margin:10px 0 5px;line-height:1.3}
 .card p{font-size:13px;color:#ccc;line-height:1.4}
+.card.ad-card{background:#1a1a1a;border:2px dashed #ff6600;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.card.ad-card h3{color:#ff6600;font-size:18px}
 .arrows{margin:0 15px 0 0;text-align:right}
-.arrows button{background:#ff6600;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-size:18px;margin-left:5px}
+.arrows button{background:#ff6600;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:16px;margin-left:5px}
 .btn{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:15px 15px 0 0}
 .ad{background:#ff6600;padding:20px;text-align:center;border-radius:10px;margin-right:15px}
 input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;box-sizing:border-box}
@@ -45,8 +46,9 @@ footer{background:#000;text-align:center;padding:15px;font-size:12px;color:#888}
 <a href="#advertise">Advertise</a>
 </nav>
 
+<!-- LATEST STORIES -->
 <div class="section" id="latest">
-<h2>2. LATEST STORIES</h2>
+<h2>LATEST STORIES</h2>
 <p class="hint">👉 Swipe left OR tap ➡️ to see all 6</p>
 <div class="arrows">
 <button onclick="document.getElementById('row1').scrollBy({left:-280,behavior:'smooth'})">⬅️</button>
@@ -62,24 +64,43 @@ footer{background:#000;text-align:center;padding:15px;font-size:12px;color:#888}
 </div>
 </div>
 
-<div class="section pad" id="hustle">
-<h2>3. HUSTLE & MONEY</h2>
-<p>Stokvels, spaza tips, delivery apps, and how to keep money in kasi.</p>
+<!-- HUSTLE & MONEY -->
+<div class="section" id="hustle">
+<h2>HUSTLE & MONEY</h2>
+<p class="hint">Real hustle stories + your business here</p>
+<div class="scroll-row" id="row2">
+<div class="card"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"><h3>Stokvels Are The New Banks</h3><p>How izistokvel are turning into property syndicates & bulk-buying groups in Tembisa.</p></div>
+<div class="card ad-card"><h3>YOUR HUSTLE STORY HERE</h3><p>Own a business? Tell your hustle story to Tembisa.</p><p><b>Only R400 - Full Article</b></p><p>👉 Tap Advertise below</p></div>
+<div class="card ad-card"><h3>YOUR AD HERE</h3><p>Banner for your spaza, salon, kota shop.</p><p><b>Only R250 / Month</b></p><p>👉 Tap Advertise below</p></div>
+</div>
 </div>
 
-<div class="section pad" id="music">
-<h2>4. MUSIC & ENTERTAINMENT</h2>
-<p>Amapiano, Gqom, 3-Step, local artists, events & weekend shisanyama.</p>
+<!-- MUSIC & ENTERTAINMENT -->
+<div class="section" id="music">
+<h2>MUSIC & ENTERTAINMENT</h2>
+<p class="hint">Amapiano, events & kasi lifestyle</p>
+<div class="scroll-row" id="row3">
+<div class="card"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><h3>Amapiano: From Tembisa To The World</h3><p>How local DJs & artists are putting kasi sound on global stages.</p></div>
+<div class="card ad-card"><h3>YOUR MUSIC STORY HERE</h3><p>Are you an artist? Get interviewed.</p><p><b>Only R400 - Full Article</b></p></div>
+<div class="card ad-card"><h3>YOUR EVENT HERE</h3><p>Promote your event / party / show.</p><p><b>WhatsApp Shoutout R100</b></p></div>
+</div>
 </div>
 
-<div class="section pad" id="sport">
-<h2>5. SPORT</h2>
-<p>Local soccer, Diski, boxing, school sport.</p>
+<!-- SPORT -->
+<div class="section" id="sport">
+<h2>SPORT</h2>
+<p class="hint">Local soccer, Diski & boxing</p>
+<div class="scroll-row" id="row4">
+<div class="card"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800"><h3>Diski Dreams: Tembisa's Next Stars</h3><p>Inside the local soccer leagues where future PSL stars are born.</p></div>
+<div class="card ad-card"><h3>YOUR TEAM HERE</h3><p>Promote your soccer team, tournament or gym.</p><p><b>Only R250 - Banner</b></p></div>
+<div class="card ad-card"><h3>YOUR STORY HERE</h3><p>Coach? Player? Tell your story.</p><p><b>Only R400 - Full Article</b></p></div>
+</div>
 </div>
 
+<!-- ADVERTISE -->
 <div class="section pad" id="advertise">
 <div class="ad">
-<h2 style="color:#fff;border:none">6. ADVERTISE WITH US</h2>
+<h2 style="color:#fff;border:none">ADVERTISE WITH US</h2>
 <p><b>WhatsApp Shoutout R100 | Banner R250 | Full Article R400</b><br>Reach Tembisa, Ivory Park & Ebony Park</p>
 <form name="advertise" method="POST" data-netlify="true">
 <input type="text" name="name" placeholder="Your Name" required>
